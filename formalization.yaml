@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Sharp Spectral Entropy Bounds for Finite-Horizon Recurrence Suppression"
+  description: "For fixed atomic mass p and tolerance a, we minimize conditional atomic Shannon entropy over positive Borel probability measures on the circle whose first T positive Fourier coefficients have modulus at most a. For p>a, the infimum has sharp two-term asymptotics (1-a/p)(ln ln T + 2 ln ln ln T), for both finite and countable atomic support, with arbitrary atomless remainder. For 0<p<=a the infimum is zero. The proof library also covers the paper’s finite-horizon mass and entropy bounds, Gram rank consequence, Toeplitz concentration certificate, sharp witnesses, and finite-data spectral ambiguity. The independent statement comparison targets Theorem 1 only."
+  authors:
+    - "David Orlandella"
+  responsible_maintainers:
+    - "David Orlandella"
+  license: "MIT"
+repository:
+  role: "substantive-development"
+sources:
+  - title: "Sharp Spectral Entropy Bounds for Finite-Horizon Recurrence Suppression"
+    authors: ["David Orlandella"]
+    id: "https://projectdiderot.com/papers/9964a2f8-d905-4dbc-b72b-41ccf6858866"
+    url: "https://projectdiderot.com/papers/9964a2f8-d905-4dbc-b72b-41ccf6858866"
+    type: "paper"
+    location: "Diderot v1, 27 December 2026; Theorem 1, Lemmas 2, 4–6, Corollaries 3, 7–8, Proposition 9 and supporting results."
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    license: "CC-BY-4.0"
+    license_url: "https://creativecommons.org/licenses/by/4.0/"
+    year: 2026
+    submitted_date: "2026-12-27"
+classification:
+  arxiv: ["math.CA", "math.IT"]
+  msc2020: ["43A25", "94A17"]
+status:
+  scope: "All numbered results have proof library counterparts. The separate statement-comparison target is Theorem 1 only. Deliberate challenge holes are excluded from solution sorry counts."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - description: "Theorem 1, Eq. (2), both infima and eventual finiteness"
+      declaration: "Recurrence.two_sided"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - description: "Theorem 1, zero-entropy regime"
+      declaration: "Recurrence.zero_regime"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - description: "Theorem 1, Eq. (3), little-o asymptotics in bits"
+      declaration: "Recurrence.second_order_bits"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+automation:
+  methods:
+    - method: "agent"
+      models: ["ChatGPT (OpenAI)"]
+  notes: "Human-directed mathematical investigation, AI-assisted theorem and proof development, formalization and separate AI-assisted reproduction. Gemini Deep Research independently assessed the earlier standalone theorem; not a full manuscript or Lean formalization review."
+review:
+  status: "agent-reviewed"
+  notes: "A separate ChatGPT research environment reproduced the pre-module comparison package. The present module-converted sources rebuilt successfully; all 245 axiom checks matched the reference, and a standalone fresh exported solution kernel replay passed. Full sandboxed Comparator execution was blocked by the environment. This is AI-assisted review, not human peer review. See README and evidence for comparison scope. Human statement and argument faithfulness review remains outstanding."
+fidelity:
+  divergences: "Borel complex unit circle as a representation of the angle quotient; extended nonnegative real entropy; explicit existence of error constants and eventual finiteness. See README. Human statement and argument faithfulness review remains outstanding."

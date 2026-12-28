@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this formalization, please cite both the repository and the source paper."
+title: "Sharp Spectral Entropy Bounds for Finite-Horizon Recurrence Suppression — Lean formalization"
+type: software
+authors:
+  - family-names: Orlandella
+    given-names: David
+license: MIT
+preferred-citation:
+  type: article
+  title: "Sharp Spectral Entropy Bounds for Finite-Horizon Recurrence Suppression"
+  authors:
+    - family-names: Orlandella
+      given-names: David
+  year: 2026
+  url: "https://projectdiderot.com/papers/9964a2f8-d905-4dbc-b72b-41ccf6858866"

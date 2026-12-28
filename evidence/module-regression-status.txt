@@ -1,0 +1,41 @@
+Module migration, 27 December 2026
+Lean: 4.36.0 (611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9)
+Mathlib: v4.36.0 (fc4f59e577feb1a4956671bc04ac18aaaf8cd842)
+All nine dependency checkout hashes matched the committed Lake manifest.
+
+Source port: all 17 regular Lean files use module headers. Challenge has 68
+physical lines, 2860 bytes; longest source 876 lines. Mechanical header,
+visibility and public-import changes plus an explicit import of
+Mathlib.Analysis.SpecialFunctions.Log.NegMulLog in Upper.lean. The first port
+failed to resolve Real.self_sub_one_le_mul_log from a previously transitive
+import; explicit import fixed this. Inverse normalization reproduces all 17
+original source files byte-for-byte; no mathematical body was changed.
+
+Fresh build Solution Challenge: exit 0 (only the three deliberate Challenge
+sorry warnings). ./verify.sh: exit 0; 245 distinct axiom reports exactly
+match the earlier sorted allowlisted report. No sorryAx or custom axiom in
+solution audit. Source body comparison does not replace formal checking.
+
+Normal sandboxed lake comparator --config comparator.json: exit 1 at
+dependency-resolution sandbox setup: bwrap cannot create /root (read-only).
+Full separate export comparison: exit 1 after verifyCompare, reaching
+"Running Lean default kernel on solution"; bwrap failed to create
+NETLINK_ROUTE socket. Generic kernel rejection message is caused by the
+sandbox failure, not a demonstrated proof rejection. No sandbox bypass.
+End-to-end sandboxed comparison remains blocked.
+
+Fresh complete exports (not included; regenerate via export-comparison.sh):
+Challenge: 118980219 bytes, SHA-256 f530c47cb72b82211a76897ca687ecb42d0e518995d0b732789aee5abeb8017b
+Solution: 391464102 bytes, SHA-256 dfe6e2cdf754134703c3fae6875cae30aa8748064cb2dca2a05108fbef09fe75
+These fingerprints differ from the historical pre-module exports; they
+identify the ported repo rather than the prior version.
+
+The recorded checks apply to the validated mathematical source files,
+toolchain, dependency manifest, verification scripts and Comparator
+configuration. The repository metadata and license were finalized later
+without changing those inputs. No registry acceptance or human faithfulness
+attestation is claimed.
+
+Additional standalone local check: bundled leanchecker --silent --from-export
+on the complete fresh solution export exited 0, with zero output bytes. This
+is a local kernel replay of the data export, not an isolated Comparator pass.
